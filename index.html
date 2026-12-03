@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOOORROORO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <h1>NOOORROORO</h1>
+      <div class="date">3RD DECEMBER</div>
+    </header>
+
+    <section class="art" aria-label="Three glowing wireframe flowers">
+      <div class="halo"></div>
+      <svg id="flowerArt" viewBox="0 0 700 650" role="img" aria-label="Three delicate pink wireframe flowers with green stems">
+        <defs>
+          <linearGradient id="stemGlow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0b6c45"/><stop offset=".5" stop-color="#70e5a0"/><stop offset="1" stop-color="#0a583b"/>
+          </linearGradient>
+          <radialGradient id="petalGlow">
+            <stop offset="0" stop-color="#ffd9ee" stop-opacity=".75"/>
+            <stop offset=".7" stop-color="#ef9bce" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#e879bd" stop-opacity=".05"/>
+          </radialGradient>
+          <filter id="pinkBlur"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="greenBlur"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="stems">
+          <path class="stem-glow" d="M350 615 C349 510 354 408 350 310"/>
+          <path class="stem" d="M350 615 C349 510 354 408 350 310"/>
+          <path class="stem-glow" d="M350 615 C320 500 275 410 245 305"/>
+          <path class="stem" d="M350 615 C320 500 275 410 245 305"/>
+          <path class="stem-glow" d="M352 615 C400 500 445 420 465 325"/>
+          <path class="stem" d="M352 615 C400 500 445 420 465 325"/>
+          <g class="leaves">
+            <path d="M345 515 Q265 455 205 492 Q258 540 345 515Z"/>
+            <path d="M356 475 Q423 415 495 448 Q441 495 356 475Z"/>
+            <path d="M329 570 Q270 530 228 555 Q274 592 329 570Z"/>
+            <path d="M372 550 Q432 505 482 529 Q434 570 372 550Z"/>
+            <path d="M345 515 Q265 455 205 492 M356 475 Q423 415 495 448 M329 570 Q270 530 228 555 M372 550 Q432 505 482 529"/>
+          </g>
+        </g>
+        <g id="flowers"></g>
+      </svg>
+    </section>
+
+    <section class="countdown" aria-label="Countdown to 28 December">
+      <div class="count-label">COUNTING DOWN TO</div>
+      <div class="target-date">28 DECEMBER</div>
+      <div class="digits">
+        <div><strong id="days">00</strong><span>DAYS</span></div>
+        <i>:</i>
+        <div><strong id="hours">00</strong><span>HOURS</span></div>
+        <i>:</i>
+        <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <i>:</i>
+        <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+    </section>
+    <div class="bottom-glint"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

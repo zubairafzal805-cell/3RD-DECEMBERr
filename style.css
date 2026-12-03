@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;background:#02030b}
+body{overflow:hidden;color:#f4e5ad;font-family:Georgia,'Times New Roman',serif}
+.stage{position:relative;min-height:100svh;width:100%;overflow:hidden;display:flex;align-items:center;flex-direction:column;
+background:radial-gradient(ellipse at 50% 53%,rgba(29,20,61,.72) 0%,rgba(9,8,28,.58) 34%,transparent 68%),linear-gradient(115deg,#02030b,#08091b 54%,#02030b)}
+.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 25%,#f5e7b3 90%,transparent),radial-gradient(1px 1px at 83% 22%,#f5e7b3 90%,transparent),radial-gradient(1px 1px at 75% 67%,#f5e7b3 90%,transparent),radial-gradient(1px 1px at 23% 72%,#f5e7b3 90%,transparent);opacity:.4}
+.topbar{position:absolute;z-index:5;top:clamp(25px,5vh,48px);left:0;width:100%;display:flex;align-items:center;justify-content:center}
+h1{margin:0;color:#e9d36f;font-weight:400;font-size:clamp(16px,2vw,23px);letter-spacing:.38em;text-indent:.38em;text-shadow:0 0 18px #d4b65a55}
+.date{position:absolute;right:clamp(22px,7vw,100px);top:50%;transform:translateY(-50%);font:10px/1.2 Arial,sans-serif;letter-spacing:.25em;color:#d8c58a;opacity:.9}
+.art{position:absolute;width:min(690px,88vw);height:min(590px,68vh);min-height:380px;top:49%;left:50%;transform:translate(-50%,-48%)}
+#flowerArt{width:100%;height:100%;overflow:visible}
+.halo{position:absolute;inset:15% 15%;border-radius:50%;background:radial-gradient(ellipse,rgba(177,91,169,.18),transparent 67%);filter:blur(30px);animation:halo 6s ease-in-out infinite}
+.stem{fill:none;stroke:url(#stemGlow);stroke-width:2.1;stroke-linecap:round;opacity:.9;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 5s 1s ease forwards}
+.stem-glow{fill:none;stroke:#34ed91;stroke-width:8;opacity:.16;filter:url(#greenBlur);stroke-dasharray:600;stroke-dashoffset:600;animation:draw 5s 1s ease forwards}
+.leaves path{fill:#0c633e;fill-opacity:.24;stroke:#38d982;stroke-width:1.3;stroke-opacity:.72;filter:drop-shadow(0 0 5px #1ab66c66);opacity:0;animation:leafIn 2s 3.5s ease forwards}
+.leaves path:last-child{fill:none;stroke:#68eaa0;stroke-width:1;opacity:0}
+.flower-group{opacity:0;animation:flowerFade 3.2s var(--delay) cubic-bezier(.2,.7,.2,1) forwards}
+.petal-fill{fill:url(#petalGlow);stroke:#f2a9d8;stroke-width:1;stroke-opacity:.55;filter:drop-shadow(0 0 5px #e78acb66)}
+.mesh{fill:none;stroke:#ffd4ef;stroke-width:.75;stroke-opacity:.78;filter:drop-shadow(0 0 3px #f3a6dc)}
+.flower-center{fill:#e8bb67;filter:drop-shadow(0 0 8px #e8bb67)}
+.countdown{position:absolute;z-index:4;bottom:clamp(28px,6vh,58px);text-align:center}
+.count-label{font:9px Arial,sans-serif;letter-spacing:.34em;color:#a99dbf}
+.target-date{margin-top:8px;font-size:clamp(12px,1.3vw,15px);letter-spacing:.32em;color:#e7d58f}
+.digits{display:flex;align-items:flex-start;justify-content:center;gap:clamp(9px,2vw,23px);margin-top:13px}
+.digits div{display:flex;flex-direction:column;gap:5px;min-width:42px}
+.digits strong{font-weight:400;font-size:clamp(20px,3vw,29px);letter-spacing:.08em;color:#f5e9c5;text-shadow:0 0 15px #f2d98c44;font-variant-numeric:tabular-nums}
+.digits span{font:8px Arial,sans-serif;letter-spacing:.17em;color:#9d94ad}
+.digits i{font-style:normal;color:#b8a66b;font-size:21px;line-height:27px;opacity:.65}
+.bottom-glint{position:absolute;bottom:0;width:34%;height:1px;background:linear-gradient(90deg,transparent,#d7c16b66,transparent)}
+.ambient{position:absolute;width:35vw;height:35vw;border-radius:50%;filter:blur(90px);opacity:.1;pointer-events:none}
+.ambient-one{background:#563b9a;left:-15%;top:30%}.ambient-two{background:#9a3979;right:-18%;bottom:8%}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leafIn{to{opacity:1}}
+@keyframes flowerFade{0%{opacity:0}55%{opacity:1}100%{opacity:1}}
+@keyframes halo{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.08);opacity:1}}
+@media(max-height:650px){.art{height:58vh;top:47%}.countdown{bottom:15px}.topbar{top:18px}}
+@media(max-width:520px){.date{right:15px;font-size:8px;letter-spacing:.13em}.topbar h1{font-size:14px;letter-spacing:.24em}.art{width:108vw;height:56vh;top:47%}.countdown{bottom:24px}.digits{gap:8px}.digits div{min-width:36px}}
